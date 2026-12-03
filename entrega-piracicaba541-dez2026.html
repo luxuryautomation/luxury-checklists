@@ -53,7 +53,8 @@ textarea{min-height:88px;resize:vertical}
 .q{color:var(--acc);font-weight:700;margin-right:4px}
 .sn{margin:10px 0 0 36px}
 .sn label{display:block;font-size:11.5px;color:var(--mut);margin:0 0 5px}
-.sn input{padding:9px 11px;font-size:16px}
+.sn input,.sn textarea{padding:9px 11px;font-size:16px;width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;font-family:inherit;outline:none}
+.sn textarea{min-height:64px;resize:vertical}
 .decl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;font-size:13.5px;line-height:1.5;color:#cfcfd4;margin:8px 0 0}
 .pad-wrap{position:relative;margin-top:6px;scroll-margin-bottom:180px}
 #pad{display:block;width:100%;height:168px;background:var(--card);border:1px solid var(--line);border-radius:12px;touch-action:none;-ms-touch-action:none;cursor:crosshair;overscroll-behavior:none;user-select:none}
@@ -102,8 +103,8 @@ input.err,textarea.err,.pad-wrap.err #pad{border-color:#7a3030}
   <label class="f" for="nome">Nome de quem recebe</label>
   <input type="text" id="nome" autocomplete="name" placeholder="Nome completo do recebedor">
 
-  <label class="f" for="doc">CPF / RG <span style="color:var(--mut);font-weight:400">(opcional)</span></label>
-  <input type="text" id="doc" inputmode="text" autocomplete="off" placeholder="Documento do recebedor">
+  <label class="f" for="doc">CPF / RG</label>
+  <input type="text" id="doc" inputmode="text" autocomplete="off" placeholder="CPF ou RG de quem recebe">
 
   <label class="f" for="obs">Observações</label>
   <textarea id="obs" placeholder="Avarias, pendências ou comentários (opcional)"></textarea>
@@ -183,11 +184,11 @@ const MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
 let st = {};
 try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
 st.chk = st.chk || {};
-st.sn = st.sn || {};
+st.itemObs = st.itemObs || {};
 if (st.nome === undefined) st.nome = "";
 if (st.doc === undefined) st.doc = "";
 if (st.obs === undefined) st.obs = "";
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ nome: st.nome, doc: st.doc, obs: st.obs, chk: st.chk, sn: st.sn })); } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ nome: st.nome, doc: st.doc, obs: st.obs, chk: st.chk, itemObs: st.itemObs })); } catch (e) {} };
 
 function partsSP(d) {
   const fmt = new Intl.DateTimeFormat("pt-BR", {
@@ -247,8 +248,8 @@ function renderItens() {
         </div>
       </div>
       <div class="sn">
-        <label for="sn${i}">Nº de série (opcional)</label>
-        <input type="text" id="sn${i}" data-sn="${i}" value="${esc(st.sn[i] || "")}" placeholder="S/N" autocomplete="off">
+        <label for="itemObs${i}">Observações adicionais</label>
+        <textarea id="itemObs${i}" data-item-obs="${i}" placeholder="Pendências, avarias ou comentários deste item" autocomplete="off">${esc(st.itemObs[i] || "")}</textarea>
       </div>
     </div>`;
     }).join("");
@@ -287,9 +288,9 @@ gruposEl.addEventListener("keydown", e => {
   toggleItem(t.getAttribute("data-toggle"));
 });
 gruposEl.addEventListener("input", e => {
-  const el = e.target.closest("[data-sn]");
+  const el = e.target.closest("[data-item-obs]");
   if (!el) return;
-  st.sn[el.getAttribute("data-sn")] = el.value;
+  st.itemObs[el.getAttribute("data-item-obs")] = el.value;
   save();
 });
 
@@ -543,12 +544,12 @@ function renderReceiptCanvas(when) {
   const itemBlocks = ITENS.map((it, i) => {
     font(m, 15, 600, SYS);
     const name = wrapText(m, `${it.qtd}×  ${it.nome}`, inner - 52);
-    const sn = (st.sn[i] || "").trim();
-    font(m, 12.5, 400, MONO);
-    const snLines = sn ? wrapText(m, "S/N  " + sn, inner - 52) : [];
+    const note = (st.itemObs[i] || "").trim();
+    font(m, 12.5, 400, SYS);
+    const snLines = note ? wrapText(m, "Obs.  " + note, inner - 52) : [];
     const h = 16 + name.length * 21 + snLines.length * 17 + 14;
     const gh = (i === 0 || ITENS[i - 1].gi !== it.gi) ? 34 : 0;
-    return { it, i, name, sn, snLines, h: h + gh, gh };
+    return { it, i, name, note, snLines, h: h + gh, gh };
   });
   const boxH = itemBlocks.reduce((s, b) => s + b.h, 0);
   add(boxH + 8, (ctx, y0) => {
@@ -594,7 +595,7 @@ function renderReceiptCanvas(when) {
       ctx.fillStyle = on ? "#ececef" : "#8b8b93";
       b.name.forEach((ln, li) => ctx.fillText(ln, P + 42, yy + b.gh + 12 + li * 21));
       if (b.snLines.length) {
-        font(ctx, 12.5, 400, MONO);
+        font(ctx, 12.5, 400, SYS);
         ctx.fillStyle = "#8b8b93";
         const sy = yy + b.gh + 12 + b.name.length * 21 + 2;
         b.snLines.forEach((ln, li) => ctx.fillText(ln, P + 42, sy + li * 17));
@@ -824,9 +825,9 @@ function report(stamp) {
   ITENS.forEach((it, i) => {
     if (i === 0 || ITENS[i - 1].gi !== it.gi) t += `\n📦 *${it.grupo}*\n`;
     const on = !!st.chk[i];
-    const sn = (st.sn[i] || "").trim();
+    const note = (st.itemObs[i] || "").trim();
     t += `${on ? "✅" : "⬜"} ${it.qtd}x ${it.nome}\n`;
-    if (sn) t += `   _S/N: ${sn}_\n`;
+    if (note) t += `   _Obs.: ${note}_\n`;
   });
   const done = ITENS.filter((_, i) => st.chk[i]).length;
   t += `\n📊 *Recebidos:* ${done} de ${ITENS.length} itens\n`;
@@ -861,6 +862,14 @@ function validate(opts) {
     markErr($("#nome"));
     $("#nome").focus();
     toast("Informe o nome de quem recebe");
+    return null;
+  }
+  const doc = (st.doc || $("#doc").value || "").trim();
+  st.doc = doc;
+  if (!doc) {
+    markErr($("#doc"));
+    $("#doc").focus();
+    toast("Informe o CPF ou RG de quem recebe");
     return null;
   }
   if (!hasInk() || inkDistance() < 12) {
@@ -978,7 +987,7 @@ $("#prt").onclick = async () => {
 
 $("#clr").onclick = () => {
   if (!confirm("Limpar marcações, dados do recebedor, observações e assinatura?")) return;
-  st = { chk: {}, sn: {}, nome: "", doc: "", obs: "" };
+  st = { chk: {}, itemObs: {}, nome: "", doc: "", obs: "" };
   save();
   ["nome", "doc", "obs"].forEach(k => $("#" + k).value = "");
   strokes.length = 0;
