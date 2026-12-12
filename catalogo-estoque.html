@@ -63,21 +63,60 @@
       padding: 0.15rem 0.6rem;
     }
     .update-note {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 1rem 1.4rem;
+      margin-top: 1.5rem;
+      background: linear-gradient(135deg, #161513 0%, #23201b 100%);
+      border: 1.5px solid #c9a45c;
+      border-radius: 16px;
+      padding: 2rem 1.6rem;
+      text-align: center;
+      color: #f5f2ec;
+      box-shadow: 0 12px 30px rgba(22, 21, 19, 0.14);
+    }
+    .update-note .badge {
+      display: inline-block;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(201, 164, 92, 0.18);
+      border: 1px solid rgba(201, 164, 92, 0.6);
+      color: #e6c785;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+    .update-note h2 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+      line-height: 1.2;
+      color: #ffffff;
+      font-weight: 700;
     }
     .update-note p {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--gold);
-      border-radius: 12px;
-      padding: 0.95rem 1.1rem;
-      color: var(--muted);
-      font-size: 0.92rem;
-      text-align: center;
+      margin: 0 auto 1.35rem;
+      max-width: 36rem;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: #d6d0c4;
     }
-    .update-note strong { color: var(--ink); font-weight: 600; }
+    .update-note .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      background: #c9a45c;
+      color: #161513;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .update-note .btn-gold:hover {
+      background: #d8b774;
+      transform: translateY(-1px);
+    }
     .mark {
       width: 28px; height: 28px; flex: 0 0 28px;
       border: 1px solid var(--gold);
@@ -472,11 +511,15 @@
         Falar no WhatsApp
       </a>
     </aside>
+    <aside class="update-note" aria-label="Novos produtos na semana que vem">
+      <span class="badge">Em breve · Próxima semana</span>
+      <h2>Novos produtos entram no catálogo na semana que vem</h2>
+      <p>Estamos finalizando a atualização completa do inventário de estoque. Na próxima semana entram novos itens de automação e áudio com condição especial de pronta entrega — fique de olho ou peça para ser avisado em primeira mão.</p>
+      <a class="btn-gold" href="https://wa.me/5511994343506?text=Ol%C3%A1%21%20Quero%20ser%20avisado%20em%20primeira%20m%C3%A3o%20quando%20os%20novos%20produtos%20entrarem%20no%20cat%C3%A1logo%20na%20semana%20que%20vem." target="_blank" rel="noopener">
+        Quero ser avisado primeiro no WhatsApp
+      </a>
+    </aside>
   </main>
-
-  <aside class="update-note" aria-label="Aviso de atualização do estoque">
-    <p><strong>O inventário do estoque está sendo atualizado.</strong> Em breve, novos produtos entrarão no catálogo.</p>
-  </aside>
 
   <footer class="note">
     Luxury Automation · WhatsApp (11) 99434-3506
