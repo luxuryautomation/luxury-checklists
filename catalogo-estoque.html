@@ -45,6 +45,39 @@
       gap: 0.7rem;
       margin-bottom: 1.15rem;
     }
+    .logo { height: 46px; width: auto; }
+    .cond {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.6rem;
+    }
+    .cond span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #3f3a33;
+      background: #f3efe8;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+    }
+    .update-note {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1rem 1.4rem;
+    }
+    .update-note p {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    .update-note strong { color: var(--ink); font-weight: 600; }
     .mark {
       width: 28px; height: 28px; flex: 0 0 28px;
       border: 1px solid var(--gold);
@@ -255,8 +288,7 @@
   <header class="top">
     <div class="top-inner">
       <div class="brand-row">
-        <div class="mark" aria-hidden="true">LA</div>
-        <p class="company">Luxury Automation</p>
+        <img class="logo" src="assets/catalogo-estoque/luxury-logo.png" alt="Luxury Automation" width="900" height="197">
       </div>
       <h1>Estoque disponível – pronta entrega</h1>
       <p class="lede">8 itens do estoque, prontos para envio. Toque no botão para conversar no WhatsApp.</p>
@@ -276,6 +308,7 @@
           <p class="brand">Sensibo</p>
           <h2>Sensibo Air PRO</h2>
           <p class="desc">Controlador inteligente que transforma qualquer ar-condicionado ou bomba de calor com controle remoto em um aparelho conectado, com monitoramento de qualidade do ar e compatibilidade com Apple HomeKit.</p>
+          <p class="cond"><span>Open box</span><span>Sem uso</span><span>Importado direto dos Estados Unidos</span></p>
           <div class="price">
           <span class="price-old">De <s>R$ 1.459</s></span>
           <span class="price-now">R$ 950</span>
@@ -440,6 +473,10 @@
       </a>
     </aside>
   </main>
+
+  <aside class="update-note" aria-label="Aviso de atualização do estoque">
+    <p><strong>O inventário do estoque está sendo atualizado.</strong> Em breve, novos produtos entrarão no catálogo.</p>
+  </aside>
 
   <footer class="note">
     Luxury Automation · WhatsApp (11) 99434-3506
