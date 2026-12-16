@@ -389,6 +389,101 @@
       color: #8a6a34;
       margin-bottom: 0.25rem;
     }
+    /* Category filter bar */
+    .cat-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--accent);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+    .cat-bar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .cat-bar-inner::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(244,239,230,0.28);
+      background: rgba(255,255,255,0.06);
+      color: #f4efe6;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cat-chip .cat-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.05rem 0.42rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #e6c785;
+    }
+    .cat-chip.is-active {
+      background: #c9a45c;
+      border-color: #c9a45c;
+      color: #161513;
+    }
+    .cat-chip.is-active .cat-count { background: rgba(22,21,19,0.16); color: #161513; }
+    .cat-chip:focus-visible { outline: 2px solid #e6c785; outline-offset: 2px; }
+    [hidden] { display: none !important; }
+    @media (min-width: 720px) {
+      .cat-bar-inner { flex-wrap: wrap; padding: 0.7rem 2rem; }
+    }
+
+    /* Back to top */
+    .to-top {
+      position: fixed;
+      right: max(12px, env(safe-area-inset-right));
+      bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 60;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(22, 21, 19, 0.72);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      color: #f4efe6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      font: inherit;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+    .to-top svg { width: 16px; height: 16px; }
+    .to-top:focus-visible { outline: 2px solid #e6c785; outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -398,16 +493,28 @@
         <img class="logo" src="assets/catalogo-estoque/luxury-logo.png" alt="Luxury Automation" width="900" height="197">
       </div>
       <h1>Estoque disponível – pronta entrega</h1>
-      <p class="lede">65 itens do estoque, prontos para envio. Toque no botão para conversar no WhatsApp.</p>
+      <p class="lede">68 itens do estoque, prontos para envio. Toque no botão para conversar no WhatsApp.</p>
       <div class="rule" aria-hidden="true"></div>
     </div>
   </header>
+
+  <nav class="cat-bar" aria-label="Filtrar por categoria">
+    <div class="cat-bar-inner" role="group">
+      <button type="button" class="cat-chip is-active" data-cat="todos" aria-pressed="true"><span class="cat-label">Todos</span> <span class="cat-count">68</span></button>
+      <button type="button" class="cat-chip" data-cat="iluminacao" aria-pressed="false"><span class="cat-label">Iluminação</span> <span class="cat-count">10</span></button>
+      <button type="button" class="cat-chip" data-cat="interruptores" aria-pressed="false"><span class="cat-label">Interruptores e Teclas</span> <span class="cat-count">18</span></button>
+      <button type="button" class="cat-chip" data-cat="sensores" aria-pressed="false"><span class="cat-label">Sensores</span> <span class="cat-count">5</span></button>
+      <button type="button" class="cat-chip" data-cat="rede" aria-pressed="false"><span class="cat-label">Wi-Fi e Rede</span> <span class="cat-count">5</span></button>
+      <button type="button" class="cat-chip" data-cat="som" aria-pressed="false"><span class="cat-label">Som</span> <span class="cat-count">9</span></button>
+      <button type="button" class="cat-chip" data-cat="outros" aria-pressed="false"><span class="cat-label">Outros</span> <span class="cat-count">21</span></button>
+    </div>
+  </nav>
 
   <main>
     <section class="grid" aria-label="Produtos em estoque">
       
       
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-hub-ir-zigbee-matter-traseira.jpg" alt="Hub IR Zigbee Matter de mesa da Quero Automação, vista traseira com conexões" width="800" height="800" loading="lazy">
         </div>
@@ -427,7 +534,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-hub-ir-zigbee-matter.jpg" alt="Hub IR Zigbee Matter de mesa da Quero Automação com os 3 emissores IR externos" width="800" height="800" loading="lazy">
         </div>
@@ -447,7 +554,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-hub-ir-zigbee-matter.jpg" alt="Hub IR Zigbee Matter de mesa da Quero Automação com os 3 emissores IR externos" width="800" height="800" loading="lazy">
         </div>
@@ -468,11 +575,11 @@
           </a>
         </div>
       </article>
-      <aside class="attention" role="note" aria-label="Ponto de atenção">
+      <aside class="attention" data-category="outros" role="note" aria-label="Ponto de atenção">
         <p class="attention-label">Ponto de atenção</p>
         <p>Atenção: estas unidades são do modelo anterior, com lente preta (como na foto) — a versão atual da loja tem lente branca.</p>
       </aside>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-hub-ir-zigbee-teto-embutir-lente-preta-v2.jpg" alt="Hub IR Zigbee Teto Embutir da Quero Automação instalado no forro, com lente preta" width="656" height="656" loading="lazy">
         </div>
@@ -493,11 +600,11 @@
           </a>
         </div>
       </article>
-      <aside class="attention" role="note" aria-label="Ponto de atenção">
+      <aside class="attention" data-category="interruptores" role="note" aria-label="Ponto de atenção">
         <p class="attention-label">Ponto de atenção</p>
         <p>Atenção: a cor destas unidades é Pérola, da linha inicial da Quero Automação — não é a cor Prata mostrada nas fotos.</p>
       </aside>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-keypad-premium-zigbee-1-botao.jpg" alt="Keypad Premium Zigbee de 1 botão da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -517,7 +624,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-keypad-premium-zigbee-1-botao.jpg" alt="Keypad Premium Zigbee de 1 botão da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -537,7 +644,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-keypad-premium-zigbee-2-botoes.jpg" alt="Keypad Premium Zigbee de 2 botões da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -557,7 +664,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-keypad-premium-zigbee-3-botoes.jpg" alt="Keypad Premium Zigbee de 3 botões da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -577,7 +684,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-keypad-premium-zigbee-2-botoes-preto.jpg" alt="Keypad Premium Zigbee de 2 botões preto da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -597,7 +704,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-keypad-premium-zigbee-3-botoes-preto.jpg" alt="Keypad Premium Zigbee de 3 botões preto da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -617,7 +724,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-keypad-premium-zigbee-6-botoes-preto.jpg" alt="Keypad Premium Zigbee 4x4 de 6 botões preto da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -637,11 +744,11 @@
           </a>
         </div>
       </article>
-      <aside class="attention" role="note" aria-label="Ponto de atenção">
+      <aside class="attention" data-category="interruptores" role="note" aria-label="Ponto de atenção">
         <p class="attention-label">Ponto de atenção</p>
         <p>Atenção: a cor destas unidades é Pérola, da linha antiga da Quero Automação — não é a Branca da foto.</p>
       </aside>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-keypad-zigbee-4x4-6-botoes-perola-composto.jpg" alt="Keypad Zigbee 4x4 de 6 botões pérola da Quero Automação (montagem com duas fotos do keypad pérola de 3 botões lado a lado)" width="1544" height="1380" loading="lazy">
         </div>
@@ -661,7 +768,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-placa-4x2-preto.jpg" alt="Placa 4x2 preta da linha Modular da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -681,11 +788,11 @@
           </a>
         </div>
       </article>
-      <aside class="attention" role="note" aria-label="Ponto de atenção">
+      <aside class="attention" data-category="interruptores" role="note" aria-label="Ponto de atenção">
         <p class="attention-label">Ponto de atenção</p>
         <p>Atenção: a cor destas unidades é Pérola, da linha antiga da Quero Automação — não é a Branca da foto.</p>
       </aside>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-placa-4x2-branco.jpg" alt="Placa 4x2 pérola da linha Modular da Quero Automação" width="1000" height="1000" loading="lazy">
         </div>
@@ -705,11 +812,11 @@
           </a>
         </div>
       </article>
-      <aside class="attention" role="note" aria-label="Ponto de atenção">
+      <aside class="attention" data-category="outros" role="note" aria-label="Ponto de atenção">
         <p class="attention-label">Ponto de atenção</p>
         <p>Atenção: a cor destas unidades é Pérola, da linha antiga da Quero Automação — não é a Branca da foto.</p>
       </aside>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-modulo-usb-ac-branco.jpg" alt="Módulo USB A+C pérola da linha Modular da Quero Automação" width="1000" height="1000" loading="lazy">
         </div>
@@ -729,7 +836,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-modulo-usb-ac-preto.jpg" alt="Módulo USB A+C preto da linha Modular da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -749,7 +856,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-modulo-cego-preto.jpg" alt="Módulo Cego preto da linha Modular da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -769,11 +876,11 @@
           </a>
         </div>
       </article>
-      <aside class="attention" role="note" aria-label="Ponto de atenção">
+      <aside class="attention" data-category="rede" role="note" aria-label="Ponto de atenção">
         <p class="attention-label">Ponto de atenção</p>
         <p>Atenção: a cor destas unidades é Pérola, da linha antiga da Quero Automação — não é a Branca da foto.</p>
       </aside>
-      <article class="card">
+      <article class="card" data-category="rede">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-modulo-rj45-branco.jpg" alt="Módulo RJ45 pérola da linha Modular da Quero Automação" width="1000" height="1000" loading="lazy">
         </div>
@@ -793,11 +900,11 @@
           </a>
         </div>
       </article>
-      <aside class="attention" role="note" aria-label="Ponto de atenção">
+      <aside class="attention" data-category="interruptores" role="note" aria-label="Ponto de atenção">
         <p class="attention-label">Ponto de atenção</p>
         <p>Atenção: a cor destas unidades é Pérola, da linha antiga da Quero Automação — não é a Branca da foto.</p>
       </aside>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-pulsador-microswitch-2ch-branco.jpg" alt="Pulsador Microswitch 2CH pérola da linha Modular da Quero Automação" width="1000" height="1000" loading="lazy">
         </div>
@@ -817,7 +924,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-interruptor-paralelo-prata.jpg" alt="Interruptor Paralelo prata da linha Modular da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -837,7 +944,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-botao-premium-preto.jpg" alt="Botão Premium preto avulso para keypad da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -858,11 +965,11 @@
           </a>
         </div>
       </article>
-      <aside class="attention" role="note" aria-label="Ponto de atenção">
+      <aside class="attention" data-category="interruptores" role="note" aria-label="Ponto de atenção">
         <p class="attention-label">Ponto de atenção</p>
         <p>Cor Pérola, da linha antiga da Quero Automação — a foto é da tecla branca, só referência.</p>
       </aside>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-botao-premium-branco-1-dot.jpg" alt="Botão Premium pérola (1 dot) avulso para keypad da Quero Automação, foto de referência" width="1000" height="1000" loading="lazy">
         </div>
@@ -882,7 +989,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-botao-premium-branco-1-dot.jpg" alt="Botão Premium pérola (1 dot) avulso para keypad da Quero Automação, foto de referência" width="1000" height="1000" loading="lazy">
         </div>
@@ -902,7 +1009,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="sensores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-sensor-movimento-3em1.jpg" alt="Sensor de Movimento 3 em 1 Zigbee da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -922,7 +1029,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="sensores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-sensor-mmwave-teto.jpg" alt="Sensor Zigbee mmWave 24 GHz de teto da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -942,7 +1049,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="iluminacao">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-fita-led-cob-cct-8mm.jpg" alt="Fita LED COB CCT 8 mm da Quero Automação, rolo" width="800" height="800" loading="lazy">
         </div>
@@ -962,7 +1069,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="iluminacao">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-conector-3-fios-fita-cct-8mm.jpg" alt="Conector 3 fios para fita LED COB CCT 8 mm da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -982,7 +1089,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="iluminacao">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-fonte-dimerizavel-cct-24v-200w.jpg" alt="Fonte Dimerizável CCT 24V 200W da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -1002,7 +1109,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="iluminacao">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-fonte-dimerizavel-cct-24v-200w.jpg" alt="Fonte Dimerizável CCT 24V 200W da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -1023,7 +1130,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="iluminacao">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-controlador-zigbee-led-5em1.jpg" alt="Controlador Zigbee LED 5 em 1 da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -1043,7 +1150,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-modulo-rele-zigbee-6ch-din.jpg" alt="Módulo Relé Zigbee 6 canais DIN da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -1064,11 +1171,11 @@
           </a>
         </div>
       </article>
-      <aside class="attention" role="note" aria-label="Ponto de atenção">
+      <aside class="attention" data-category="iluminacao" role="note" aria-label="Ponto de atenção">
         <p class="attention-label">Ponto de atenção</p>
         <p>Não é da Quero Automação, mas é igual ao modelo da foto.</p>
       </aside>
-      <article class="card">
+      <article class="card" data-category="iluminacao">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-modulo-rele-zigbee-6ch-din.jpg" alt="Módulo DIN de 6 canais da Quero Automação, igual ao módulo dimmer DIN 6 canais do estoque" width="800" height="800" loading="lazy">
         </div>
@@ -1090,11 +1197,11 @@
           </a>
         </div>
       </article>
-      <aside class="attention" role="note" aria-label="Ponto de atenção">
+      <aside class="attention" data-category="outros" role="note" aria-label="Ponto de atenção">
         <p class="attention-label">Ponto de atenção</p>
         <p>Não é da Quero Automação, mas é igual ao modelo da foto.</p>
       </aside>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-modulo-rele-zigbee-6ch-din.jpg" alt="Módulo DIN de 6 canais da Quero Automação, igual ao módulo relé DIN 6 canais do estoque" width="800" height="800" loading="lazy">
         </div>
@@ -1116,7 +1223,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-modulo-cortina-zigbee-long-range.jpg" alt="Módulo Cortina Zigbee Long Range da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -1136,7 +1243,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-modulo-zigbee-2ch-long-range.jpg" alt="Módulo Zigbee 2CH Long Range da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -1156,7 +1263,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-modulo-zigbee-3ch-12v-contato-seco-long-range.jpg" alt="Módulo Zigbee 3CH 12V Contato Seco Long Range da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -1176,11 +1283,11 @@
           </a>
         </div>
       </article>
-      <aside class="attention" role="note" aria-label="Ponto de atenção">
+      <aside class="attention" data-category="iluminacao" role="note" aria-label="Ponto de atenção">
         <p class="attention-label">Ponto de atenção</p>
         <p>Atenção: estas unidades são de 2 canais; foto e preço de referência do modelo de 1 canal.</p>
       </aside>
-      <article class="card">
+      <article class="card" data-category="iluminacao">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-modulo-dimmer-zigbee-1ch-long-range.jpg" alt="Módulo Dimmer Zigbee 1CH Long Range da Quero Automação, foto de referência" width="800" height="800" loading="lazy">
         </div>
@@ -1200,7 +1307,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-modulo-zigbee-1ch-long-range.jpg" alt="Módulo Zigbee 1CH Long Range da Quero Automação" width="800" height="800" loading="lazy">
         </div>
@@ -1220,7 +1327,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/quero-interruptor-zigbee-4x2-1-botao-branco.jpg" alt="Interruptor Zigbee 4x2 branco de 3 botões, sem LEDs (foto ilustrativa de modelo semelhante)" width="800" height="800" loading="lazy">
         </div>
@@ -1241,7 +1348,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="interruptores">
         <div class="photo">
           <img src="assets/catalogo-estoque/interruptor-4x2-2-botoes-1-tomada-ilustrativa.jpg" alt="Interruptor Zigbee 4x2 branco com 2 botões e 1 tomada (foto ilustrativa)" width="1000" height="1000" loading="lazy">
         </div>
@@ -1262,7 +1369,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="rede">
         <div class="photo">
           <img src="assets/catalogo-estoque/unifi-usw-flex-mini.jpg" alt="Switch Flex Mini USW-Flex-Mini da Ubiquiti UniFi" width="1200" height="1200" loading="lazy">
         </div>
@@ -1283,7 +1390,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/unifi-up-siren-poe.jpg" alt="Siren PoE UP-Siren-PoE da Ubiquiti UniFi Protect" width="1200" height="1200" loading="lazy">
         </div>
@@ -1304,7 +1411,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="rede">
         <div class="photo">
           <img src="assets/catalogo-estoque/unifi-u7-lite.jpg" alt="Access Point U7 Lite da Ubiquiti UniFi" width="1200" height="1200" loading="lazy">
         </div>
@@ -1325,7 +1432,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/unifi-ua-ultra.jpg" alt="Access Ultra UA-Ultra da Ubiquiti UniFi Access" width="1200" height="1200" loading="lazy">
         </div>
@@ -1346,7 +1453,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/unifi-uvc-g4-ins.jpg" alt="Câmera G4 Instant da Ubiquiti UniFi Protect" width="1200" height="1200" loading="lazy">
         </div>
@@ -1367,7 +1474,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/unifi-uvc-g4-ins.jpg" alt="Câmera G4 Instant da Ubiquiti UniFi Protect" width="1200" height="1200" loading="lazy">
         </div>
@@ -1388,7 +1495,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="sensores">
         <div class="photo">
           <img src="assets/catalogo-estoque/unifi-up-sense-3.jpg" alt="Protect All-In-One Sensor UP-Sense da Ubiquiti UniFi Protect, pacote de 3" width="1200" height="1200" loading="lazy">
         </div>
@@ -1409,7 +1516,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="rede">
         <div class="photo">
           <img src="assets/catalogo-estoque/unifi-u6-plus.jpg" alt="Access Point U6+ da Ubiquiti UniFi, vista frontal" width="1200" height="1200" loading="lazy">
         </div>
@@ -1430,7 +1537,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="rede">
         <div class="photo">
           <img src="assets/catalogo-estoque/unifi-poe-50-60w.jpg" alt="Adaptador UniFi PoE++ POE-50-60W da Ubiquiti" width="800" height="800" loading="lazy">
         </div>
@@ -1451,7 +1558,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/sensibo-air-pro.jpg" alt="Sensibo Air PRO, controlador inteligente de ar-condicionado e caixa do produto" width="900" height="900" loading="lazy">
         </div>
@@ -1472,7 +1579,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="som">
         <div class="photo">
           <img src="assets/catalogo-estoque/arylic-s10-plus.jpg" alt="Arylic S10+, streamer de música Wi-Fi e Bluetooth" width="1599" height="1600" loading="lazy">
         </div>
@@ -1491,7 +1598,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="sensores">
         <div class="photo">
           <img src="assets/catalogo-estoque/aqara-door-window-sensor.jpg" alt="Aqara Door and Window Sensor (sensor e ímã) ao lado de um celular com o app Aqara Home" width="1200" height="1200" loading="lazy">
         </div>
@@ -1510,11 +1617,11 @@
           </a>
         </div>
       </article>
-      <aside class="attention" role="note" aria-label="Ponto de atenção">
+      <aside class="attention" data-category="sensores" role="note" aria-label="Ponto de atenção">
         <p class="attention-label">Ponto de atenção</p>
         <p>Atenção: estas unidades são na cor Preta — a foto mostra a versão branca.</p>
       </aside>
-      <article class="card">
+      <article class="card" data-category="sensores">
         <div class="photo">
           <img src="assets/catalogo-estoque/aqara-door-window-sensor.jpg" alt="Aqara Door and Window Sensor (sensor e ímã) ao lado de um celular com o app Aqara Home — foto da versão branca" width="1200" height="1200" loading="lazy">
         </div>
@@ -1533,7 +1640,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="iluminacao">
         <div class="photo">
           <img src="assets/catalogo-estoque/controlador-led-escada-sensor-movimento.jpg" alt="Controlador de LED para escada com sensor de movimento, 32 canais, modelo V2-STEP-1002 (foto ilustrativa de modelo semelhante)" width="1000" height="1000" loading="lazy">
         </div>
@@ -1552,7 +1659,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="iluminacao">
         <div class="photo">
           <img src="assets/catalogo-estoque/controlador-fita-led-zigbee.jpg" alt="Controladores de fita LED Zigbee Vital, caixa e módulos" width="900" height="900" loading="lazy">
         </div>
@@ -1572,7 +1679,7 @@
           </a>
         </div>
       </article>
-<article class="card">
+<article class="card" data-category="iluminacao">
         <div class="photo">
           <img src="assets/catalogo-estoque/controlador-fita-led-zigbee.jpg" alt="Controlador de fita LED Zigbee Vital, caixa e módulo" width="900" height="900" loading="lazy">
         </div>
@@ -1592,7 +1699,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="som">
         <div class="photo">
           <img src="assets/catalogo-estoque/ludk-subwoofer.jpg" alt="Subwoofer LUDK branco, vista frontal em ângulo" width="900" height="900" loading="lazy">
         </div>
@@ -1612,7 +1719,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="som">
         <div class="photo">
           <img src="assets/catalogo-estoque/wsr150.jpg" alt="Wave WSR150, caixa acústica de embutir reta" width="900" height="900" loading="lazy">
         </div>
@@ -1632,7 +1739,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="som">
         <div class="photo">
           <img src="assets/catalogo-estoque/win180.jpg" alt="Wave WIN150, caixa acústica de embutir angulada" width="900" height="900" loading="lazy">
         </div>
@@ -1652,7 +1759,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="som">
         <div class="photo">
           <img src="assets/catalogo-estoque/wpr2008.jpg" alt="Wave WPR2008, caixa de embutir de 8 polegadas com tela quadrada" width="900" height="900" loading="lazy">
         </div>
@@ -1672,7 +1779,7 @@
           </a>
         </div>
       </article>
-      <article class="card sold-out">
+      <article class="card sold-out" data-category="som">
         <div class="photo">
           <span class="sold-badge">Esgotado</span>
           <img src="assets/catalogo-estoque/ludk-subwoofer-preto.jpg" alt="Subwoofer LUDK preto, vista frontal em ângulo" width="900" height="900" loading="lazy">
@@ -1690,7 +1797,7 @@
           <span class="btn btn-sold" aria-disabled="true">Item esgotado</span>
         </div>
       </article>
-      <article class="card sold-out">
+      <article class="card sold-out" data-category="som">
         <div class="photo">
           <span class="sold-badge">Esgotado</span>
           <img src="assets/catalogo-estoque/wsr120.jpg" alt="Wave WSR120, caixa acústica de embutir reta" width="900" height="900" loading="lazy">
@@ -1708,7 +1815,7 @@
           <span class="btn btn-sold" aria-disabled="true">Item esgotado</span>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="som">
         <div class="photo">
           <img src="assets/catalogo-estoque/wiim-mini.jpg" alt="WiiM Mini, streamer de áudio Wi-Fi preto" width="1600" height="1600" loading="lazy">
         </div>
@@ -1729,7 +1836,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="outros">
         <div class="photo">
           <img src="assets/catalogo-estoque/sonoff-mini-rbs.jpg" alt="SONOFF MINI-RBS, interruptor inteligente Wi-Fi para persianas de rolo" width="1600" height="1600" loading="lazy">
         </div>
@@ -1748,7 +1855,7 @@
           </a>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-category="som">
         <div class="photo">
           <img src="assets/catalogo-estoque/frahm-rd-sw-8-branco.jpg" alt="Subwoofer Ativo Frahm RD SW 8 100W branco, vista em ângulo" width="1000" height="1000" loading="lazy">
         </div>
@@ -1761,6 +1868,65 @@
         </div>
         <p class="qty"><span class="dot" aria-hidden="true"></span> 1 unidade disponível</p>
           <a class="btn" href="https://wa.me/5511994343506?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Subwoofer%20Ativo%20Frahm%20RD%20SW%208%20Branco%20do%20cat%C3%A1logo%2C%20anunciado%20por%20R%24%201.090%2C00." target="_blank" rel="noopener">
+            <svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.55 2 2.09 6.46 2.09 11.95c0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.9 9.9 0 0 0 4.84 1.23h.01c5.49 0 9.95-4.46 9.95-9.95a9.87 9.87 0 0 0-2.95-7.01Zm-7.01 15.27h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.08.81.82-3.01-.2-.31a8.22 8.22 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.26 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.10-.23-.16-.48-.28Z"/></svg>
+            Chamar no WhatsApp
+          </a>
+        </div>
+      </article>
+      <article class="card" data-category="outros">
+        <div class="photo">
+          <img src="assets/catalogo-estoque/aqara-hub-m3.jpg" alt="Aqara Hub M3, hub de automação, com a caixa do produto" width="1668" height="1668" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="brand">Aqara</p>
+          <h2>Aqara Hub M3</h2>
+          <p class="desc">Hub de automação multiprotocolo: controlador e bridge Matter, com Zigbee, Thread, Wi-Fi dual band 2,4/5 GHz, Bluetooth e porta PoE. Funciona como hub de borda (Edge) para automações locais entre hubs Aqara, suporta até 127 dispositivos Zigbee/Thread e tem emissor IR 360° com aprendizado e retorno de status, alto-falante/sirene de 95 dB e 8 GB de armazenamento local criptografado. Mede 105 × 105 × 36,5 mm; alimentação USB-C 5 V/2 A (fonte não incluída) ou PoE. Compatível com Apple Home, Alexa, Google Home e SmartThings.</p>
+          <p class="cond"><span>Novo</span><span>Embalado, sem caixa</span></p>
+          <div class="price">
+          <span class="price-old">De <s>R$ 659,29</s></span>
+          <span class="price-now">R$ 429,00</span>
+          <span class="price-off">−35%</span>
+        </div>
+        <p class="qty"><span class="dot" aria-hidden="true"></span> 1 unidade disponível</p>
+          <a class="btn" href="https://wa.me/5511994343506?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Aqara%20Hub%20M3%20do%20cat%C3%A1logo%2C%20anunciado%20por%20R%24%20429%2C00." target="_blank" rel="noopener">
+            <svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.55 2 2.09 6.46 2.09 11.95c0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.9 9.9 0 0 0 4.84 1.23h.01c5.49 0 9.95-4.46 9.95-9.95a9.87 9.87 0 0 0-2.95-7.01Zm-7.01 15.27h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.08.81.82-3.01-.2-.31a8.22 8.22 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.26 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.10-.23-.16-.48-.28Z"/></svg>
+            Chamar no WhatsApp
+          </a>
+        </div>
+      </article>
+      <article class="card" data-category="outros">
+        <div class="photo">
+          <img src="assets/catalogo-estoque/beok-tgm50-zb-ep.jpg" alt="Termostato Zigbee Beok TGM50-ZB-EP para piso radiante elétrico, preto, com tela LED" width="1200" height="1200" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="brand">Beok</p>
+          <h2>Beok TGM50-ZB-EP – Termostato Zigbee para Piso Radiante Elétrico</h2>
+          <p class="desc">Termostato de ambiente Tuya Zigbee para piso radiante elétrico (16 A), com tela LED touch. Faixa de 5 °C a 95 °C, precisão de ±0,5 °C. Sensor de piso externo NTC + sensor interno de ar. Programação semanal e controle pelo app Tuya Smart / Smart Life, com Alexa e Google Assistente. Requer hub Tuya Zigbee. Alimentação AC 100–240 V. Instalação em caixa 4x4 padrão (86 x 86 mm), profundidade de 13 mm.</p>
+          <p class="cond"><span>Novo</span></p>
+          <div class="price">
+          <span class="price-now">R$ 220,00</span>
+        </div>
+        <p class="qty"><span class="dot" aria-hidden="true"></span> 1 unidade disponível</p>
+          <a class="btn" href="https://wa.me/5511994343506?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Beok%20TGM50-ZB-EP%20do%20cat%C3%A1logo%2C%20anunciado%20por%20R%24%20220%2C00." target="_blank" rel="noopener">
+            <svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.55 2 2.09 6.46 2.09 11.95c0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.9 9.9 0 0 0 4.84 1.23h.01c5.49 0 9.95-4.46 9.95-9.95a9.87 9.87 0 0 0-2.95-7.01Zm-7.01 15.27h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.08.81.82-3.01-.2-.31a8.22 8.22 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.26 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.10-.23-.16-.48-.28Z"/></svg>
+            Chamar no WhatsApp
+          </a>
+        </div>
+      </article>
+      <article class="card" data-category="outros">
+        <div class="photo">
+          <img src="assets/catalogo-estoque/avatto-wt410-branco.jpg" alt="Termostato Avatto WT410 branco para piso aquecido, com tela digital" width="670" height="670" loading="lazy">
+        </div>
+        <div class="body">
+          <p class="brand">Avatto</p>
+          <h2>Avatto WT410 – Termostato Wi-Fi para Piso Aquecido – Branco</h2>
+          <p class="desc">Termostato Wi-Fi AVATTO WT410 para aquecimento elétrico de piso, aquecimento de água e caldeira a gás. Controle remoto pelo app Tuya / Smart Life, compatível com Alexa, Google Home e Yandex Alice. 4 modos de operação: Manual, Programação, Temporário e Ausente. Programação semanal (5+2 / 6+1 / 7 dias). Brilho da luz de fundo ajustável. Controle preciso de temperatura ±0,5 °C com função de calibração. Proteção anticongelamento e trava para crianças. Funções de controle em grupo e compartilhamento familiar. Alimentação AC 100–240 V; corrente nominal 3 A / 16 A.</p>
+          <p class="cond"><span>Novo</span><span>Open box</span></p>
+          <div class="price">
+          <span class="price-now">R$ 190,00</span>
+        </div>
+        <p class="qty"><span class="dot" aria-hidden="true"></span> 2 unidades disponíveis</p>
+          <a class="btn" href="https://wa.me/5511994343506?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20Avatto%20WT410%20%28Open%20box%29%20do%20cat%C3%A1logo%2C%20anunciado%20por%20R%24%20190%2C00." target="_blank" rel="noopener">
             <svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.55 2 2.09 6.46 2.09 11.95c0 1.76.46 3.48 1.34 5L2 22l5.2-1.36a9.9 9.9 0 0 0 4.84 1.23h.01c5.49 0 9.95-4.46 9.95-9.95a9.87 9.87 0 0 0-2.95-7.01Zm-7.01 15.27h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.08.81.82-3.01-.2-.31a8.22 8.22 0 0 1-1.26-4.39c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.26 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.10-.23-.16-.48-.28Z"/></svg>
             Chamar no WhatsApp
           </a>
@@ -1790,5 +1956,48 @@
   <footer class="note">
     Luxury Automation · WhatsApp (11) 99434-3506
   </footer>
+  <button type="button" class="to-top" id="toTop" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
+    <span>Topo</span>
+  </button>
+  <script>
+  (function () {
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.cat-chip'));
+    var items = Array.prototype.slice.call(document.querySelectorAll('.grid > [data-category]'));
+    var bar = document.querySelector('.cat-bar');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var cat = chip.getAttribute('data-cat');
+        chips.forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        items.forEach(function (el) {
+          el.hidden = !(cat === 'todos' || el.getAttribute('data-category') === cat);
+        });
+        if (bar) {
+          var r = bar.getBoundingClientRect();
+          if (r.top <= 1 && window.pageYOffset > 0) {
+            // bar is stuck: jump back so it shows at its place right below the header
+            var anchor = bar.previousElementSibling || bar;
+            window.scrollTo(0, Math.max(0, anchor.getBoundingClientRect().bottom + window.pageYOffset));
+          }
+        }
+      });
+    });
+    var toTop = document.getElementById('toTop');
+    function update() {
+      toTop.classList.toggle('is-visible', window.pageYOffset > window.innerHeight);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+    toTop.addEventListener('click', function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  })();
+  </script>
 </body>
 </html>
