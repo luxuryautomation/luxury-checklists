@@ -506,6 +506,28 @@
     .to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
     .to-top svg { width: 16px; height: 16px; }
     .to-top:focus-visible { outline: 2px solid #e6c785; outline-offset: 2px; }
+    .top-notice {
+      margin: 16px auto 0;
+      max-width: 780px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(230, 199, 133, 0.45);
+      border-left: 4px solid #e6c785;
+      background: rgba(230, 199, 133, 0.10);
+      text-align: left;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: inherit;
+    }
+    .top-notice-label {
+      margin: 0 0 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c99d43;
+    }
+    .top-notice p:last-child { margin: 0; }
   </style>
 </head>
 <body>
@@ -517,14 +539,18 @@
       <h1>Estoque disponível – pronta entrega</h1>
       <p class="lede">64 itens do estoque, prontos para envio. Toque no botão para conversar no WhatsApp.</p>
       <div class="rule" aria-hidden="true"></div>
+      <aside class="top-notice" role="note" aria-label="Aviso importante sobre estoque excedente">
+        <p class="top-notice-label">Aviso importante</p>
+        <p>A Luxury Automation <strong>não é distribuidora nem revenda</strong> da Quero Automação. Este catálogo reúne exclusivamente itens do nosso <strong>estoque excedente</strong> próprio. Os produtos da marca <strong>Quero Automação</strong> aqui listados são vendidos <strong>somente para integradores diretos da Quero Automação</strong> — não vendemos esses produtos para quem não seja integrador direto da marca.</p>
+      </aside>
     </div>
   </header>
 
   <nav class="cat-bar" aria-label="Filtrar por categoria">
     <div class="cat-bar-inner" role="group">
-      <button type="button" class="cat-chip is-active" data-cat="todos" aria-pressed="true"><span class="cat-label">Todos</span> <span class="cat-count">65</span></button>
+      <button type="button" class="cat-chip is-active" data-cat="todos" aria-pressed="true"><span class="cat-label">Todos</span> <span class="cat-count">64</span></button>
       <button type="button" class="cat-chip" data-cat="interruptores" aria-pressed="false"><span class="cat-label">Interruptores e Teclas</span> <span class="cat-count">20</span></button>
-      <button type="button" class="cat-chip" data-cat="iluminacao" aria-pressed="false"><span class="cat-label">Iluminação</span> <span class="cat-count">15</span></button>
+      <button type="button" class="cat-chip" data-cat="iluminacao" aria-pressed="false"><span class="cat-label">Iluminação</span> <span class="cat-count">14</span></button>
       <button type="button" class="cat-chip" data-cat="sensores" aria-pressed="false"><span class="cat-label">Sensores</span> <span class="cat-count">8</span></button>
       <button type="button" class="cat-chip" data-cat="cortinas" aria-pressed="false"><span class="cat-label">Cortinas e Persianas</span> <span class="cat-count">2</span></button>
       <button type="button" class="cat-chip" data-cat="termostatos" aria-pressed="false"><span class="cat-label">Termostatos</span> <span class="cat-count">2</span></button>
